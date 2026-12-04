@@ -146,6 +146,31 @@ footer{background:var(--espresso);border-top:1px solid rgba(255,255,255,.07);pad
 .demo-grid{grid-template-columns:1fr 1fr}
 footer{flex-direction:column}
 }
+
+/* plain restyle */
+:root{--nude:#1F3A5F;--nude-deep:#1F3A5F;--nude-light:#F3F4F6;--cream:#FFFFFF;--grey:#6B7280;--grey-light:#E5E7EB;--espresso:#111827;--green:#1F7A4D;--green-light:#E8F3EC;--fd:'Inter',system-ui,sans-serif;--fs:'Inter',system-ui,sans-serif;--fl:'Inter',system-ui,sans-serif}
+body{background:#fff;color:#111827}
+nav{background:rgba(255,255,255,.95)}
+.nav-logo{font-style:normal;font-weight:600;font-size:1.25rem}
+.dot{display:none}
+.ncta,.bp,.bo,.pbtn,.brl{border-radius:6px;text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:500}
+.hero{min-height:auto;padding:130px 5vw 80px}
+.hero-arc{display:none}
+.hero h1,.stitle{font-weight:600;letter-spacing:-.02em}
+.hero h1 em,.stitle em{font-style:normal;color:inherit}
+.eyebrow,.slabel{text-transform:none;letter-spacing:0;font-size:.85rem;font-weight:500;color:#6B7280}
+.nofee{border-radius:6px;background:#F3F4F6;color:#111827}
+.nofee-dot{background:#1F3A5F}
+.stat-label{text-transform:none;letter-spacing:0;font-size:.8rem}
+.demo-num{background:#1F3A5F;font-family:inherit}
+.feat-card::before{display:none}
+.feat-card:hover{background:#fff}
+section{padding:72px 5vw}
+*{font-style:normal!important}
+.feat-grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:800px){.feat-grid{grid-template-columns:1fr}}
+.ck circle{fill:#E8F3EC}
+.ck path{stroke:#1F7A4D}
 </style>
 </head>
 <body>
@@ -167,9 +192,9 @@ footer{flex-direction:column}
 <span class="en">Clients book online.<br>You never lift a phone.</span>
 
 </h1>
-<p class="hero-sub en">NailDesk is a real online booking system — clients pick a time, pay a deposit, get an instant email confirmation, and it's automatically blocked in your calendar. No more WhatsApp back-and-forth. It also handles the rest of your studio: client cards, cost tracking, reminders, a to-do list and stock control — all in one place, so there's no need to juggle different apps.</p>
+<p class="hero-sub en">Clients pick a time and get a confirmation email, and the slot is blocked in your calendar. NailDesk also keeps your client notes, income and expenses, to-do list and stock in one app.</p>
 
-<div class="nofee"><div class="nofee-dot"></div><span class="en">No monthly fees. Ever.</span></div>
+<div class="nofee"><div class="nofee-dot"></div><span class="en">No monthly fees</span></div>
 <div class="hbtns">
 <a class="bp" onclick="document.getElementById(&#39;pricing&#39;).scrollIntoView({behavior:&#39;smooth&#39;})" style="cursor:pointer"><span class="en">See Packages</span></a>
 <a class="bo" onclick="document.getElementById(&#39;demo&#39;).scrollIntoView({behavior:&#39;smooth&#39;})" style="cursor:pointer"><span class="en">See How Booking Works</span></a>
@@ -186,20 +211,20 @@ footer{flex-direction:column}
 <section class="demo" id="demo">
 <div class="slabel en">How online booking works</div>
 
-<h2 class="stitle en">From click to confirmed,<br>in under a minute</h2>
+<h2 class="stitle en">How a booking works</h2>
 
-<p class="ssub en">Your client never needs to message you. The whole flow is automated.</p>
+<p class="ssub en">Clients book without messaging you.</p>
 
 <div class="demo-grid">
 <div class="demo-step">
 <div class="demo-num">1</div>
 <h4><span class="en">Pick a service</span></h4>
-<p><span class="en">Gel manicure, acrylic, pedicure — they choose, see the price instantly.</span></p>
+<p><span class="en">They choose a service and see the price.</span></p>
 </div>
 <div class="demo-step">
 <div class="demo-num">2</div>
 <h4><span class="en">Pick a time</span></h4>
-<p><span class="en">Only real available slots show — fully booked days are automatically hidden.</span></p>
+<p><span class="en">Only free times are shown. Full days are hidden.</span></p>
 </div>
 <div class="demo-step">
 <div class="demo-num">3</div>
@@ -208,8 +233,8 @@ footer{flex-direction:column}
 </div>
 <div class="demo-step">
 <div class="demo-num">4</div>
-<h4><span class="en">Done — you're notified</span></h4>
-<p><span class="en">Client gets confirmation email. You get an instant alert. Slot is locked — no double bookings.</span></p>
+<h4><span class="en">You're notified</span></h4>
+<p><span class="en">The client gets a confirmation email and you get an alert. The slot is locked.</span></p>
 </div>
 </div>
 </section>
@@ -218,7 +243,7 @@ footer{flex-direction:column}
 <section class="features" id="features">
 <div class="slabel en">Everything included</div>
 
-<h2 class="stitle en">Built for how nail studios<br>actually run</h2>
+<h2 class="stitle en">What you get</h2>
 
 <div class="feat-grid">
 <div class="feat-card">
@@ -229,7 +254,7 @@ footer{flex-direction:column}
 <div class="feat-card">
 <svg class="feat-icon" viewBox="0 0 44 44" fill="none"><rect x="4" y="6" width="36" height="32" rx="5" fill="#F1E3DB" stroke="#B5674A" stroke-width="1.8"></rect><path d="M11 19l4 4 8-8" stroke="#C98866" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><rect x="11" y="26" width="22" height="3" rx="1.5" fill="#B5674A" opacity=".5"></rect></svg>
 <h3><span class="en">Double-Booking Protection</span></h3>
-<p><span class="en">A slot can never be booked twice — even if two clients click at the exact same second.</span></p>
+<p><span class="en">A time slot can't be booked twice.</span></p>
 </div>
 <div class="feat-card">
 <svg class="feat-icon" viewBox="0 0 44 44" fill="none"><rect x="4" y="9" width="36" height="26" rx="5" fill="#F1E3DB" stroke="#B5674A" stroke-width="1.8"></rect><path d="M4 14l18 12 18-12" stroke="#C98866" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -239,12 +264,12 @@ footer{flex-direction:column}
 <div class="feat-card">
 <svg class="feat-icon" viewBox="0 0 44 44" fill="none"><rect x="6" y="14" width="32" height="16" rx="4" fill="#F1E3DB" stroke="#B5674A" stroke-width="1.8"></rect><path d="M6 20h32" stroke="#C98866" stroke-width="1.6"></path><circle cx="13" cy="25" r="1.5" fill="#B5674A"></circle></svg>
 <h3><span class="en">Deposit via Bank Transfer</span></h3>
-<p><span class="en">Show your own bank details in the confirmation email — no Stripe fees, full control.</span></p>
+<p><span class="en">Your bank details go in the confirmation email. Clients pay you directly.</span></p>
 </div>
 <div class="feat-card">
 <svg class="feat-icon" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="14" r="6" fill="#F1E3DB" stroke="#B5674A" stroke-width="1.8"></circle><path d="M10 36c0-6.6 5.4-12 12-12s12 5.4 12 12" stroke="#B5674A" stroke-width="1.8" stroke-linecap="round"></path></svg>
 <h3><span class="en">Client Notes</span></h3>
-<p><span class="en">Allergies, preferences, anything you need to remember per client — all in one place.</span></p>
+<p><span class="en">Allergies, preferences and notes for each client.</span></p>
 </div>
 <div class="feat-card">
 <svg class="feat-icon" viewBox="0 0 44 44" fill="none"><rect x="4" y="6" width="36" height="32" rx="5" fill="#F1E3DB" stroke="#B5674A" stroke-width="1.8"></rect><path d="M11 30l8-12 6 8 8-12" stroke="#C98866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -258,9 +283,9 @@ footer{flex-direction:column}
 <section class="pricing" id="pricing">
 <div class="slabel en">Packages</div>
 
-<h2 class="stitle en">One price. No monthly fees.<br>Ever.</h2>
+<h2 class="stitle en">One price. No monthly fees.</h2>
 
-<p class="ssub en">Choose the level of automation your studio needs.</p>
+<p class="ssub en">Pay once for the plan you need.</p>
 
 <div class="pgrid">
 <div class="pcard">
@@ -273,7 +298,7 @@ footer{flex-direction:column}
 <li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#F1E3DB"></circle><path d="M4.5 7.5l2 2 4-4" stroke="#2B2822" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Manual calendar — you enter bookings</span></li>
 <li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#F1E3DB"></circle><path d="M4.5 7.5l2 2 4-4" stroke="#2B2822" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Live in 3 business days</span></li>
 </ul>
-<a class="pbtn pbtn-out" href="https://buy.stripe.com/3cI3cv6C07O1fWRgkY6c003"><span class="en">Order Basic — $99</span></a>
+<a class="pbtn pbtn-out" href="https://buy.stripe.com/3cI3cv6C07O1fWRgkY6c003"><span class="en">Order Basic, $99</span></a>
 </div>
 
 <div class="pcard feat">
@@ -289,7 +314,7 @@ footer{flex-direction:column}
 <li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#C98866"></circle><path d="M4.5 7.5l2 2 4-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Deposit + bank transfer instructions</span></li>
 <li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#C98866"></circle><path d="M4.5 7.5l2 2 4-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Blocked dates for holidays</span></li>
 </ul>
-<a class="pbtn pbtn-nude" href="https://buy.stripe.com/3cI4gz1hGc4h8up1q46c004"><span class="en">Order Pro — $399</span></a>
+<a class="pbtn pbtn-nude" href="https://buy.stripe.com/3cI4gz1hGc4h8up1q46c004"><span class="en">Order Pro, $399</span></a>
 </div>
 
 <div class="pcard prem">
@@ -317,7 +342,7 @@ footer{flex-direction:column}
 
 <table class="ctable">
 <thead>
-<tr><th></th><th>Basic — $99</th><th>Pro — $399</th></tr>
+<tr><th></th><th>Basic $99</th><th>Pro $399</th></tr>
 </thead>
 <tbody>
 <tr><td>Full studio management app</td><td class="ours">&#10003;</td><td class="ours">&#10003;</td></tr>
@@ -340,11 +365,11 @@ footer{flex-direction:column}
 <div class="flist">
 <div class="fitem">
 <div class="fq" onclick="tog(this)"><span><span class="en">Can two clients book the same time slot?</span></span><span class="farr">+</span></div>
-<div class="fa"><span class="en">No — this is protected at the database level. Even if two people click confirm at the exact same second, only the first succeeds.</span></div>
+<div class="fa"><span class="en">No. If two people confirm at the same moment, only the first booking goes through.</span></div>
 </div>
 <div class="fitem">
 <div class="fq" onclick="tog(this)"><span><span class="en">Do I need Stripe for deposits?</span></span><span class="farr">+</span></div>
-<div class="fa"><span class="en">No. You set your own deposit amount and bank details — clients transfer directly to you, no fees taken.</span></div>
+<div class="fa"><span class="en">No. You set the deposit and your bank details. Clients transfer to you directly.</span></div>
 </div>
 <div class="fitem">
 <div class="fq" onclick="tog(this)"><span><span class="en">What if I need help with ABN, GST, or bookkeeping?</span></span><span class="farr">+</span></div>
@@ -352,16 +377,16 @@ footer{flex-direction:column}
 </div>
 <div class="fitem">
 <div class="fq" onclick="tog(this)"><span><span class="en">Can clients cancel or reschedule themselves?</span></span><span class="farr">+</span></div>
-<div class="fa"><span class="en">Yes — using their booking reference and email, with no account or login needed.</span></div>
+<div class="fa"><span class="en">Yes, with their booking reference and email. No account needed.</span></div>
 </div>
 </div>
 </section>
 
 <!-- CTA -->
 <section class="cta">
-<h2><span class="en">Stop chasing bookings<br>on WhatsApp.</span></h2>
-<p><span class="en">Live in 3 business days. Pay once, own it forever.</span></p>
-<a class="brl" href="https://buy.stripe.com/3cI4gz1hGc4h8up1q46c004"><span class="en">Order Pro — $399</span></a>
+<h2><span class="en">Stop chasing bookings on WhatsApp.</span></h2>
+<p><span class="en">Live in 3 business days. Pay once.</span></p>
+<a class="brl" href="https://buy.stripe.com/3cI4gz1hGc4h8up1q46c004"><span class="en">Order Pro, $399</span></a>
 <a class="bgl" href="mailto:account@ollieconsult.com?subject=NailDesk%20Enquiry&amp;body=Hi%2C%20I%27m%20interested%20in%20NailDesk.%20My%20name%20is%3A%0A%0AMy%20studio%20name%20is%3A%0A%0AMy%20question%20is%3A"><span class="en">Ask a Question</span></a>
 </section>
 
