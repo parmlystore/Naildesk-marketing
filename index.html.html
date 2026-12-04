@@ -1,419 +1,297 @@
 <!DOCTYPE html>
-<!-- saved from url=(0048)file:///C:/Users/leona/Downloads/naildesk_4.html -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-<meta name="description" content="NailDesk — online booking system for Australian nail studios. Pay once, own it forever. No monthly fees.">
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NailDesk | Online booking for nail studios</title>
+<meta name="description" content="Online booking and studio management for solo nail artists in Australia. Pay once, no monthly fees.">
 <meta property="og:locale" content="en_AU">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NailDesk — Online Booking for Australian Nail Studios. No Monthly Fees.</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Jost:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
---nude:#C98866;--nude-deep:#B5674A;--nude-light:#F1E3DB;
---sidebar:#B8AB9E;
---cream:#F3EEE3;--grey:#6B6456;--grey-light:#E7DFCC;
---espresso:#2B2822;--white:#FFFFFF;
---green:#7C9583;--green-light:#EEF3EF;
---fd:'Fraunces',Georgia,serif;
---fs:'Fraunces',Georgia,serif;
---fl:'Jost',sans-serif;
---fb:'Inter',system-ui,sans-serif;
---fcn:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
-}
+:root{--brand:#C8472D;--brand-dark:#A93820;--brand-soft:#E8694F;--ink:#1D1B1A;--mute:#5F5A57;--line:#E7E2DE;--soft:#F6F3F0;--white:#fff}
 html{scroll-behavior:smooth}
-body{font-family:var(--fb);background:var(--cream);color:var(--espresso);line-height:1.6}
+body{font-family:'Figtree',system-ui,sans-serif;color:var(--ink);line-height:1.6;background:#fff;font-size:17px}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:68px;background:rgba(243,238,227,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--grey-light)}
-.nav-logo{font-family:var(--fs);font-style:italic;font-size:1.6rem;font-weight:500;color:var(--espresso);text-decoration:none}
-.dot{color:var(--nude-deep);font-style:normal}
-.nav-right{display:flex;align-items:center;gap:18px}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;font-size:1.4rem;text-decoration:none;color:var(--brand)}
+.links{display:flex;gap:28px;align-items:center}
+.links a{text-decoration:none;font-weight:500;font-size:.95rem}
+.links a:hover{color:var(--brand)}
+.pill{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.pill-brand{background:var(--brand);color:#fff}
+.pill-brand:hover{background:var(--brand-dark)}
+.pill-white{background:#fff;color:var(--brand-dark)}
+.pill-white:hover{background:#FFF1EC}
+.pill-line{border-color:#fff;color:#fff}
+.pill-line:hover{background:rgba(255,255,255,.12)}
+.pill-dark{background:var(--ink);color:#fff}
+.pill-ghost{border-color:var(--ink);color:var(--ink)}
 
-.ncta{padding:10px 22px;background:var(--espresso);color:var(--white);border-radius:2px;font-family:var(--fl);font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
-.ncta:hover{background:#4a4038}
+/* hero */
+.hero{background:var(--brand);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:72px}
+.tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:999px;font-size:.88rem;font-weight:600;margin-bottom:22px}
+.hero h1{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.08;font-weight:800;letter-spacing:-.025em;margin-bottom:20px}
+.hero p{font-size:1.15rem;max-width:480px;margin-bottom:30px;color:#FFE9E2}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.shot{position:relative}
+.shot::before{content:"";position:absolute;right:-8%;top:-12%;width:78%;aspect-ratio:1;background:var(--brand-soft);border-radius:28px;transform:rotate(14deg)}
+.win{position:relative;background:#fff;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.28);overflow:hidden;border:1px solid rgba(0,0,0,.08)}
+.win-bar{height:30px;background:#EFEBE8;display:flex;align-items:center;gap:6px;padding:0 12px}
+.win-bar i{width:9px;height:9px;border-radius:50%;background:#C9C2BC;display:block}
+.win img{display:block;width:100%;height:auto}
 
-.hero{min-height:100vh;display:flex;align-items:center;padding:110px 5vw 70px;position:relative;overflow:hidden}
-.hero-arc{position:absolute;top:-15%;right:-10%;width:58vw;height:85vh;border-radius:50%;background:var(--nude-light);z-index:0;opacity:.65;animation:breathe 9s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.05) translateY(-18px)}}
-.hero-in{position:relative;z-index:1;max-width:580px}
-.eyebrow{display:inline-block;font-family:var(--fl);font-size:.73rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--nude-deep);margin-bottom:18px}
-.hero h1{font-family:var(--fd);font-size:clamp(2.2rem,4.8vw,3.6rem);font-weight:500;line-height:1.18;color:var(--espresso);margin-bottom:20px}
-.hero h1 em{font-style:italic;color:var(--nude-deep)}
-.hero-sub{font-size:1.02rem;color:var(--grey);margin-bottom:14px;font-weight:300;line-height:1.72;max-width:460px}
-.nofee{display:inline-flex;align-items:center;gap:8px;background:var(--espresso);color:var(--white);padding:8px 18px;border-radius:20px;font-size:.8rem;font-weight:500;margin-bottom:24px}
-.nofee-dot{width:6px;height:6px;border-radius:50%;background:var(--nude)}
-.hbtns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
-.bp{padding:14px 30px;background:var(--espresso);color:var(--white);border-radius:2px;font-family:var(--fl);font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
-.bp:hover{background:#4a4038}
-.bo{padding:14px 30px;border:1px solid var(--grey-light);color:var(--espresso);border-radius:2px;font-family:var(--fl);font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:transparent}
-.bo:hover{background:var(--nude-light)}
-.hero-stats{display:flex;gap:32px;padding-top:28px;border-top:1px solid var(--grey-light)}
-.stat-num{font-family:var(--fd);font-size:1.7rem;font-weight:500;color:var(--espresso)}
-.stat-label{font-family:var(--fl);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--grey);margin-top:2px}
+/* strip */
+.strip{background:var(--soft)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:30px;padding-bottom:30px}
+.strip b{display:block;font-size:1.05rem}
+.strip span{color:var(--mute);font-size:.92rem}
 
-section{padding:86px 5vw}
-.slabel{font-family:var(--fl);font-size:.73rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--nude-deep);margin-bottom:12px}
-.stitle{font-family:var(--fd);font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:500;color:var(--espresso);line-height:1.25;margin-bottom:14px}
-.ssub{font-size:.97rem;color:var(--grey);max-width:500px;line-height:1.72}
+section{padding:88px 0}
+h2{font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.lead{color:var(--mute);font-size:1.1rem;max-width:560px}
 
-/* BOOKING DEMO STRIP */
-.demo{background:var(--white)}
-.demo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:48px;border:1px solid var(--grey-light);border-radius:0;overflow:hidden}
-.demo-step{padding:26px 18px;background:var(--cream);text-align:center}
-.demo-num{width:30px;height:30px;border-radius:50%;background:var(--nude-deep);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;margin:0 auto 12px;font-family:var(--fd);font-style:italic}
-.demo-step h4{font-family:var(--fd);font-size:.9rem;font-weight:600;color:var(--espresso);margin-bottom:6px}
-.demo-step p{font-size:.76rem;color:var(--grey);line-height:1.5}
+/* feature rows */
+.row{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center;margin-top:72px}
+.row.flip{grid-template-columns:1.1fr 1fr}
+.row.flip .txt{order:2}
+.row h3{font-size:1.7rem;line-height:1.2;font-weight:800;margin-bottom:12px;letter-spacing:-.01em}
+.row p{color:var(--mute);margin-bottom:14px}
+.row ul{list-style:none;margin-top:6px}
+.row li{padding:6px 0 6px 26px;position:relative}
+.row li::before{content:"";position:absolute;left:0;top:14px;width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.row .win{box-shadow:0 18px 44px rgba(0,0,0,.14)}
 
-/* FEATURES */
-.features{background:var(--cream)}
-.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1px;margin-top:46px;border:1px solid var(--grey-light);border-radius:0;overflow:hidden;background:var(--grey-light)}
-.feat-card{padding:28px 24px;background:var(--white);transition:background .2s}
-.feat-card:hover{background:var(--nude-light)}
-.feat-card::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--nude-deep);margin-bottom:16px}
-.feat-icon{width:44px;height:44px;margin-bottom:15px;display:none}
-.feat-card h3{font-family:var(--fd);font-size:1.05rem;font-weight:500;margin-bottom:7px}
-.feat-card p{font-size:.83rem;color:var(--grey);line-height:1.62}
+/* steps */
+.steps{background:var(--soft)}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px}
+.sn{width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.sgrid h4{font-size:1.1rem;font-weight:700;margin-bottom:6px}
+.sgrid p{color:var(--mute);font-size:.97rem}
 
-/* PRICING */
-.pricing{background:var(--white)}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;margin-top:46px;background:var(--grey-light)}
-.pcard{padding:34px 26px;border-radius:0;border:none;background:var(--cream);position:relative;display:flex;flex-direction:column}
-.pcard.feat{background:var(--espresso);color:var(--white)}
-.pcard.prem{background:var(--white)}
-.pbadge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-family:var(--fl);font-size:.66rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:5px 16px;border-radius:20px;white-space:nowrap;color:var(--white)}
-.pbadge.nude{background:var(--nude-deep)}
-.pbadge.dark{background:var(--espresso)}
-.ptier{font-family:var(--fl);font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
-.pcard.feat .ptier{color:var(--nude-light)}
-.pcard.prem .ptier{color:var(--espresso)}
-.pprice{font-family:var(--fd);font-size:2.6rem;font-weight:500;color:var(--espresso);line-height:1}
-.pcard.feat .pprice{color:var(--white)}
-.ponce{font-family:var(--fl);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--grey);margin:6px 0 22px}
-.pcard.feat .ponce{color:rgba(255,255,255,.5)}
-.plist{list-style:none;flex:1}
-.plist li{font-size:.84rem;color:var(--grey);padding:7px 0;border-bottom:1px solid var(--grey-light);display:flex;align-items:flex-start;gap:9px;line-height:1.5}
-.pcard.feat .plist li{color:rgba(255,255,255,.72);border-color:rgba(255,255,255,.1)}
-.plist li:last-child{border:none}
-.ck{width:15px;height:15px;flex-shrink:0;margin-top:2px}
-.pbtn{display:block;margin-top:24px;padding:13px;text-align:center;border-radius:2px;font-family:var(--fl);font-size:.8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
-.pbtn-out{border:1px solid var(--espresso);color:var(--espresso)}
-.pbtn-out:hover{background:var(--espresso);color:var(--white)}
-.pbtn-nude{background:var(--nude-deep);color:var(--white);border:none}
-.pbtn-nude:hover{background:#96543D}
-.pbtn-esp{background:var(--espresso);color:var(--white);border:none}
-.pbtn-esp:hover{background:#4a4038}
-.pricing-note{font-size:.82rem;color:var(--grey);margin-top:20px}
+/* pricing */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;align-items:stretch}
+.card{border:1.5px solid var(--line);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;background:#fff}
+.card.top{border-color:var(--brand);box-shadow:0 12px 36px rgba(200,71,45,.16);position:relative}
+.badge{position:absolute;top:-14px;left:28px;background:var(--brand);color:#fff;font-size:.8rem;font-weight:700;padding:4px 14px;border-radius:999px}
+.card h3{font-size:1.2rem;font-weight:700}
+.price{font-size:3rem;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px}
+.per{color:var(--mute);font-size:.92rem;margin-bottom:20px}
+.card ul{list-style:none;margin-bottom:26px;flex:1}
+.card li{padding:7px 0 7px 28px;position:relative;font-size:.97rem;border-bottom:1px solid var(--soft)}
+.card li::before{content:"\2713";position:absolute;left:0;color:var(--brand);font-weight:800}
+.card .pill{text-align:center}
+.note{color:var(--mute);font-size:.9rem;margin-top:22px}
 
-/* COMPARE */
-.compare{background:var(--nude-light)}
-.ctable{width:100%;border-collapse:collapse;margin-top:42px;border-radius:0;overflow:hidden;border:1px solid var(--grey-light)}
-.ctable th{padding:15px 18px;font-family:var(--fl);font-size:.75rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;text-align:left;background:var(--espresso);color:var(--white)}
-.ctable td{padding:13px 18px;font-size:.84rem;color:var(--espresso);border-bottom:1px solid var(--grey-light);background:var(--white)}
-.ctable tr:last-child td{border-bottom:none}
-.ctable td.ours{color:var(--nude-deep);font-weight:600}
-.ctable td.bad{color:var(--grey)}
-.ctable .alt td{background:var(--cream)}
+/* faq */
+.faq{max-width:780px;margin-top:36px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:700;font-size:1.08rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--brand)}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:10px;color:var(--mute)}
 
-/* FAQ */
-.faq{background:var(--white)}
-.flist{margin-top:42px;max-width:680px}
-.fitem{border-bottom:1px solid var(--grey-light);padding:18px 0}
-.fq{font-weight:600;font-size:.94rem;color:var(--espresso);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.fa{font-size:.86rem;color:var(--grey);line-height:1.7;margin-top:10px;display:none}
-.fa.open{display:block}
-.farr{font-size:1rem;color:var(--nude-deep);transition:transform .2s}
-.farr.open{transform:rotate(45deg)}
+/* closing */
+.close{background:var(--brand);color:#fff;text-align:center}
+.close h2{margin-bottom:12px}
+.close p{color:#FFE9E2;margin-bottom:28px}
+.close .btns{justify-content:center}
+footer{padding:36px 0;color:var(--mute);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
-/* CTA */
-.cta{background:var(--espresso);padding:88px 5vw;text-align:center}
-.cta h2{font-family:var(--fd);font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:500;color:var(--white);margin-bottom:12px}
-.cta h2 em{color:var(--nude-light);font-style:italic}
-.cta p{color:rgba(255,255,255,.55);font-size:.92rem;margin-bottom:30px}
-.brl{display:inline-block;padding:15px 36px;background:var(--nude-deep);color:var(--white);border-radius:2px;font-family:var(--fl);font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;margin:6px}
-.brl:hover{background:#96543D}
-.bgl{display:inline-block;padding:15px 36px;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.75);border-radius:2px;font-family:var(--fl);font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;margin:6px}
-.bgl:hover{border-color:var(--nude-light);color:var(--nude-light)}
-
-footer{background:var(--espresso);border-top:1px solid rgba(255,255,255,.07);padding:34px 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
-.flogo{font-family:var(--fs);font-style:italic;font-size:1.3rem;font-weight:500;color:var(--white)}
-.flinks{display:flex;gap:22px}
-.flinks a{font-family:var(--fl);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.4);text-decoration:none}
-.flinks a:hover{color:var(--nude-light)}
-.fcopy{font-family:var(--fl);font-size:.7rem;letter-spacing:.02em;color:rgba(255,255,255,.28)}
-
-.cn{display:none}
-@media(max-width:640px){
-.demo-grid{grid-template-columns:1fr 1fr}
-footer{flex-direction:column}
+@media(max-width:860px){
+ .hero .wrap,.row,.row.flip{grid-template-columns:1fr}
+ .row.flip .txt{order:0}
+ .row{gap:28px;margin-top:56px}
+ .strip .wrap,.sgrid{grid-template-columns:1fr 1fr}
+ .pgrid{grid-template-columns:1fr}
+ .links a:not(.pill){display:none}
+ section{padding:60px 0}
 }
-
-/* plain restyle */
-:root{--nude:#1F3A5F;--nude-deep:#1F3A5F;--nude-light:#F3F4F6;--cream:#FFFFFF;--grey:#6B7280;--grey-light:#E5E7EB;--espresso:#111827;--green:#1F7A4D;--green-light:#E8F3EC;--fd:'Inter',system-ui,sans-serif;--fs:'Inter',system-ui,sans-serif;--fl:'Inter',system-ui,sans-serif}
-body{background:#fff;color:#111827}
-nav{background:rgba(255,255,255,.95)}
-.nav-logo{font-style:normal;font-weight:600;font-size:1.25rem}
-.dot{display:none}
-.ncta,.bp,.bo,.pbtn,.brl{border-radius:6px;text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:500}
-.hero{min-height:auto;padding:130px 5vw 80px}
-.hero-arc{display:none}
-.hero h1,.stitle{font-weight:600;letter-spacing:-.02em}
-.hero h1 em,.stitle em{font-style:normal;color:inherit}
-.eyebrow,.slabel{text-transform:none;letter-spacing:0;font-size:.85rem;font-weight:500;color:#6B7280}
-.nofee{border-radius:6px;background:#F3F4F6;color:#111827}
-.nofee-dot{background:#1F3A5F}
-.stat-label{text-transform:none;letter-spacing:0;font-size:.8rem}
-.demo-num{background:#1F3A5F;font-family:inherit}
-.feat-card::before{display:none}
-.feat-card:hover{background:#fff}
-section{padding:72px 5vw}
-*{font-style:normal!important}
-.feat-grid{grid-template-columns:repeat(3,1fr)}
-@media(max-width:800px){.feat-grid{grid-template-columns:1fr}}
-.ck circle{fill:#E8F3EC}
-.ck path{stroke:#1F7A4D}
 </style>
 </head>
 <body>
 
-<nav>
-<a class="nav-logo" href="file:///C:/Users/leona/Downloads/naildesk_4.html#">NailDesk<span class="dot">.</span></a>
-<div class="nav-right">
-<a class="ncta" href="https://app.naildesk.shop/"><span class="en">Try Demo</span></a>
-</div>
-</nav>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#">NailDesk</a>
+  <nav class="links">
+   <a href="#how">How it works</a>
+   <a href="#features">Features</a>
+   <a href="#pricing">Pricing</a>
+   <a href="#faq">FAQ</a>
+   <a class="pill pill-brand" href="#pricing">See pricing</a>
+  </nav>
+ </div>
+</header>
 
-<!-- HERO -->
-<section class="hero">
-<div class="hero-arc"></div>
-<div class="hero-in">
-<span class="eyebrow en">You do operation, we do management</span>
-
-<h1>
-<span class="en">Clients book online.<br>You never lift a phone.</span>
-
-</h1>
-<p class="hero-sub en">Clients pick a time and get a confirmation email, and the slot is blocked in your calendar. NailDesk also keeps your client notes, income and expenses, to-do list and stock in one app.</p>
-
-<div class="nofee"><div class="nofee-dot"></div><span class="en">No monthly fees</span></div>
-<div class="hbtns">
-<a class="bp" onclick="document.getElementById(&#39;pricing&#39;).scrollIntoView({behavior:&#39;smooth&#39;})" style="cursor:pointer"><span class="en">See Packages</span></a>
-<a class="bo" onclick="document.getElementById(&#39;demo&#39;).scrollIntoView({behavior:&#39;smooth&#39;})" style="cursor:pointer"><span class="en">See How Booking Works</span></a>
-</div>
-<div class="hero-stats">
-<div><div class="stat-num">24/7</div><div class="stat-label en">Online booking</div></div>
-<div><div class="stat-num">0%</div><div class="stat-label en">Commission, ever</div></div>
-<div><div class="stat-num">3</div><div class="stat-label en">Days to go live</div></div>
-</div>
-</div>
+<section class="hero" style="padding:0">
+ <div class="wrap">
+  <div>
+   <span class="tag">Pay once. No monthly fees.</span>
+   <h1>Online booking for nail studios.</h1>
+   <p>Clients book themselves and get a confirmation email. You keep your clients, income and stock in one app.</p>
+   <div class="btns">
+    <a class="pill pill-white" href="#pricing">See pricing</a>
+    <a class="pill pill-line" href="https://app.naildesk.shop/">Try the demo</a>
+   </div>
+  </div>
+  <div class="shot">
+   <div class="win"><div class="win-bar"><i></i><i></i><i></i></div><img src="img/bookings.png" alt="NailDesk bookings list" width="1280" height="800"></div>
+  </div>
+ </div>
 </section>
 
-<!-- HOW BOOKING WORKS -->
-<section class="demo" id="demo">
-<div class="slabel en">How online booking works</div>
+<div class="strip">
+ <div class="wrap">
+  <div><b>Built by an accountant</b><span>for solo nail artists</span></div>
+  <div><b>0% commission</b><span>on every booking</span></div>
+  <div><b>Live in 3 business days</b><span>after you order</span></div>
+  <div><b>Data stored in Sydney</b><span>on Australian servers</span></div>
+ </div>
+</div>
 
-<h2 class="stitle en">How a booking works</h2>
+<section id="features">
+ <div class="wrap">
+  <h2>Everything for a one-person studio</h2>
+  <p class="lead">Take bookings, remember your clients and see what you earn. No app for clients to download.</p>
 
-<p class="ssub en">Clients book without messaging you.</p>
+  <div class="row">
+   <div class="txt">
+    <h3>Clients book without messaging you</h3>
+    <p>Clients choose a service and a free time on your booking link. They get a confirmation email and a reminder the day before.</p>
+    <ul>
+     <li>A time slot can't be booked twice</li>
+     <li>Block out holidays and days off</li>
+     <li>Deposit: show your bank details in the email</li>
+    </ul>
+   </div>
+   <div class="win"><div class="win-bar"><i></i><i></i><i></i></div><img src="img/overview.png" alt="NailDesk dashboard" loading="lazy" width="1280" height="800"></div>
+  </div>
 
-<div class="demo-grid">
-<div class="demo-step">
-<div class="demo-num">1</div>
-<h4><span class="en">Pick a service</span></h4>
-<p><span class="en">They choose a service and see the price.</span></p>
-</div>
-<div class="demo-step">
-<div class="demo-num">2</div>
-<h4><span class="en">Pick a time</span></h4>
-<p><span class="en">Only free times are shown. Full days are hidden.</span></p>
-</div>
-<div class="demo-step">
-<div class="demo-num">3</div>
-<h4><span class="en">Confirm details</span></h4>
-<p><span class="en">Name, phone, email. Optional deposit instructions shown automatically.</span></p>
-</div>
-<div class="demo-step">
-<div class="demo-num">4</div>
-<h4><span class="en">You're notified</span></h4>
-<p><span class="en">The client gets a confirmation email and you get an alert. The slot is locked.</span></p>
-</div>
-</div>
+  <div class="row flip">
+   <div class="txt">
+    <h3>Remember every client</h3>
+    <p>Keep allergies, shapes, colours and notes next to each name. Add, edit or delete clients any time.</p>
+    <ul>
+     <li>Phone, email and notes in one place</li>
+     <li>Price list that matches your booking page</li>
+     <li>Stock list so you know what to reorder</li>
+    </ul>
+   </div>
+   <div class="win"><div class="win-bar"><i></i><i></i><i></i></div><img src="img/clients.png" alt="NailDesk clients list" loading="lazy" width="1280" height="800"></div>
+  </div>
+
+  <div class="row">
+   <div class="txt">
+    <h3>Bank reconciliation, if you want it</h3>
+    <p>Upload your bank statement each month and we match it to your records. You get a reconciled file back within 5 business days.</p>
+    <ul>
+     <li>$150 a month. $110 a month for 12 months with NailDesk</li>
+     <li>1 to 2 statements, up to 300 transactions</li>
+     <li>Bookkeeping only. We don't give tax, GST or BAS advice</li>
+    </ul>
+   </div>
+   <div class="win"><div class="win-bar"><i></i><i></i><i></i></div><img src="img/accounting.png" alt="NailDesk accounting tab" loading="lazy" width="1280" height="800"></div>
+  </div>
+ </div>
 </section>
 
-<!-- FEATURES -->
-<section class="features" id="features">
-<div class="slabel en">Everything included</div>
-
-<h2 class="stitle en">What you get</h2>
-
-<div class="feat-grid">
-<div class="feat-card">
-<svg class="feat-icon" viewBox="0 0 44 44" fill="none"><rect x="2" y="5" width="40" height="34" rx="6" fill="#F1E3DB" stroke="#B5674A" stroke-width="1.8"></rect><path d="M9 9v6M14 9v6M19 9v6" stroke="#B5674A" stroke-width="1.6" stroke-linecap="round"></path><path d="M3 18h38" stroke="#C98866" stroke-width="1.5"></path><circle cx="13" cy="27" r="3" fill="#C98866"></circle><circle cx="22" cy="27" r="3" fill="#B5674A"></circle><circle cx="31" cy="27" r="3" fill="#C98866"></circle></svg>
-<h3><span class="en">Online Booking</span></h3>
-<p><span class="en">Clients book 24/7 via your link. No app download, no account needed for them.</span></p>
-</div>
-<div class="feat-card">
-<svg class="feat-icon" viewBox="0 0 44 44" fill="none"><rect x="4" y="6" width="36" height="32" rx="5" fill="#F1E3DB" stroke="#B5674A" stroke-width="1.8"></rect><path d="M11 19l4 4 8-8" stroke="#C98866" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><rect x="11" y="26" width="22" height="3" rx="1.5" fill="#B5674A" opacity=".5"></rect></svg>
-<h3><span class="en">Double-Booking Protection</span></h3>
-<p><span class="en">A time slot can't be booked twice.</span></p>
-</div>
-<div class="feat-card">
-<svg class="feat-icon" viewBox="0 0 44 44" fill="none"><rect x="4" y="9" width="36" height="26" rx="5" fill="#F1E3DB" stroke="#B5674A" stroke-width="1.8"></rect><path d="M4 14l18 12 18-12" stroke="#C98866" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<h3><span class="en">Email Confirmations</span></h3>
-<p><span class="en">Branded confirmation sent instantly, plus an automatic reminder 24 hours before.</span></p>
-</div>
-<div class="feat-card">
-<svg class="feat-icon" viewBox="0 0 44 44" fill="none"><rect x="6" y="14" width="32" height="16" rx="4" fill="#F1E3DB" stroke="#B5674A" stroke-width="1.8"></rect><path d="M6 20h32" stroke="#C98866" stroke-width="1.6"></path><circle cx="13" cy="25" r="1.5" fill="#B5674A"></circle></svg>
-<h3><span class="en">Deposit via Bank Transfer</span></h3>
-<p><span class="en">Your bank details go in the confirmation email. Clients pay you directly.</span></p>
-</div>
-<div class="feat-card">
-<svg class="feat-icon" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="14" r="6" fill="#F1E3DB" stroke="#B5674A" stroke-width="1.8"></circle><path d="M10 36c0-6.6 5.4-12 12-12s12 5.4 12 12" stroke="#B5674A" stroke-width="1.8" stroke-linecap="round"></path></svg>
-<h3><span class="en">Client Notes</span></h3>
-<p><span class="en">Allergies, preferences and notes for each client.</span></p>
-</div>
-<div class="feat-card">
-<svg class="feat-icon" viewBox="0 0 44 44" fill="none"><rect x="4" y="6" width="36" height="32" rx="5" fill="#F1E3DB" stroke="#B5674A" stroke-width="1.8"></rect><path d="M11 30l8-12 6 8 8-12" stroke="#C98866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<h3><span class="en">Income &amp; Expenses</span></h3>
-<p><span class="en">Track every payment and expense, see your net profit at a glance.</span></p>
-</div>
-</div>
+<section class="steps" id="how">
+ <div class="wrap">
+  <h2>How a booking works</h2>
+  <div class="sgrid">
+   <div><div class="sn">1</div><h4>Pick a service</h4><p>They choose a service and see the price.</p></div>
+   <div><div class="sn">2</div><h4>Pick a time</h4><p>Only free times are shown. Full days are hidden.</p></div>
+   <div><div class="sn">3</div><h4>Add details</h4><p>Name, phone and email. Deposit details show if you ask for one.</p></div>
+   <div><div class="sn">4</div><h4>You're notified</h4><p>They get a confirmation email, you get an alert, and the slot is locked.</p></div>
+  </div>
+ </div>
 </section>
 
-<!-- PRICING -->
-<section class="pricing" id="pricing">
-<div class="slabel en">Packages</div>
-
-<h2 class="stitle en">One price. No monthly fees.</h2>
-
-<p class="ssub en">Pay once for the plan you need.</p>
-
-<div class="pgrid">
-<div class="pcard">
-<div class="ptier"><span class="en">Basic</span></div>
-<div class="pprice">$99</div>
-<div class="ponce"><span class="en">AUD · one-time</span></div>
-<ul class="plist">
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#F1E3DB"></circle><path d="M4.5 7.5l2 2 4-4" stroke="#2B2822" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Full studio management app</span></li>
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#F1E3DB"></circle><path d="M4.5 7.5l2 2 4-4" stroke="#2B2822" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Clients, finances, price list</span></li>
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#F1E3DB"></circle><path d="M4.5 7.5l2 2 4-4" stroke="#2B2822" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Manual calendar — you enter bookings</span></li>
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#F1E3DB"></circle><path d="M4.5 7.5l2 2 4-4" stroke="#2B2822" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Live in 3 business days</span></li>
-</ul>
-<a class="pbtn pbtn-out" href="https://buy.stripe.com/3cI3cv6C07O1fWRgkY6c003"><span class="en">Order Basic, $99</span></a>
-</div>
-
-<div class="pcard feat">
-<div class="pbadge nude"><span class="en">Most Popular</span></div>
-<div class="ptier"><span class="en">Pro</span></div>
-<div class="pprice">$399</div>
-<div class="ponce"><span class="en">AUD · one-time</span></div>
-<ul class="plist">
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#C98866"></circle><path d="M4.5 7.5l2 2 4-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Everything in Basic</span></li>
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#C98866"></circle><path d="M4.5 7.5l2 2 4-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">24/7 online booking link</span></li>
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#C98866"></circle><path d="M4.5 7.5l2 2 4-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Email confirmation + 24hr reminder</span></li>
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#C98866"></circle><path d="M4.5 7.5l2 2 4-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Double-booking protection</span></li>
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#C98866"></circle><path d="M4.5 7.5l2 2 4-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Deposit + bank transfer instructions</span></li>
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#C98866"></circle><path d="M4.5 7.5l2 2 4-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Blocked dates for holidays</span></li>
-</ul>
-<a class="pbtn pbtn-nude" href="https://buy.stripe.com/3cI4gz1hGc4h8up1q46c004"><span class="en">Order Pro, $399</span></a>
-</div>
-
-<div class="pcard prem">
-<div class="pbadge dark"><span class="en">Full Brand Setup</span></div>
-<div class="ptier"><span class="en">Studio</span></div>
-<div class="pprice" style="font-size:30px;line-height:1.2">Need help setting up?</div>
-<div class="ponce"><span class="en">Enquire for a quote</span></div>
-<ul class="plist">
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#2B2822"></circle><path d="M4.5 7.5l2 2 4-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">ABN and company registration</span></li>
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#2B2822"></circle><path d="M4.5 7.5l2 2 4-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Payroll setup</span></li>
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#2B2822"></circle><path d="M4.5 7.5l2 2 4-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Xero setup</span></li>
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#2B2822"></circle><path d="M4.5 7.5l2 2 4-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Business setup support</span></li>
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#2B2822"></circle><path d="M4.5 7.5l2 2 4-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Bookkeeping and BAS support</span></li>
-<li><svg class="ck" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="7" fill="#2B2822"></circle><path d="M4.5 7.5l2 2 4-4" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="en">Tax referral to a registered tax agent</span></li>
-</ul>
-<a class="pbtn pbtn-esp" href="mailto:account@ollieconsult.com?subject=NailDesk%20Studio%20Enquiry"><span class="en">Enquire for Studio</span></a>
-</div>
-</div>
+<section id="pricing">
+ <div class="wrap">
+  <h2>Pay once. Own it.</h2>
+  <p class="lead">No monthly fees and no commission. Prices are in Australian dollars.</p>
+  <div class="pgrid">
+   <div class="card">
+    <h3>Basic</h3>
+    <div class="price">$99</div><div class="per">one-time</div>
+    <ul>
+     <li>Full studio management app</li>
+     <li>Clients, finances and price list</li>
+     <li>Manual calendar: you enter bookings</li>
+     <li>Live in 3 business days</li>
+    </ul>
+    <a class="pill pill-ghost" href="https://buy.stripe.com/3cI3cv6C07O1fWRgkY6c003">Order Basic</a>
+   </div>
+   <div class="card top">
+    <span class="badge">Most popular</span>
+    <h3>Pro</h3>
+    <div class="price">$399</div><div class="per">one-time</div>
+    <ul>
+     <li>Everything in Basic</li>
+     <li>24/7 online booking link</li>
+     <li>Confirmation email and 24-hour reminder</li>
+     <li>Double-booking protection</li>
+     <li>Deposit and bank transfer details</li>
+     <li>Blocked dates for holidays</li>
+    </ul>
+    <a class="pill pill-brand" href="https://buy.stripe.com/3cI4gz1hGc4h8up1q46c004">Order Pro</a>
+   </div>
+   <div class="card">
+    <h3>Studio</h3>
+    <div class="price" style="font-size:2rem;margin:14px 0 8px">Ask for a quote</div><div class="per">business setup help</div>
+    <ul>
+     <li>ABN and company registration</li>
+     <li>Payroll and Xero setup</li>
+     <li>Bookkeeping support</li>
+     <li>Tax and BAS referral to a registered agent</li>
+    </ul>
+    <a class="pill pill-ghost" href="mailto:account@ollieconsult.com?subject=NailDesk%20Studio%20Enquiry">Enquire for Studio</a>
+   </div>
+  </div>
+  <p class="note">Basic can be upgraded to Pro later by paying the $300 difference.</p>
+ </div>
 </section>
 
-<section class="compare" id="compare">
-<div class="slabel en">Side by side</div>
-
-<h2 class="stitle en">Compare all features</h2>
-
-<table class="ctable">
-<thead>
-<tr><th></th><th>Basic $99</th><th>Pro $399</th></tr>
-</thead>
-<tbody>
-<tr><td>Full studio management app</td><td class="ours">&#10003;</td><td class="ours">&#10003;</td></tr>
-<tr class="alt"><td>Clients, finances, price list</td><td class="ours">&#10003;</td><td class="ours">&#10003;</td></tr>
-<tr><td>Manual calendar entry</td><td class="ours">&#10003;</td><td class="ours">&#10003;</td></tr>
-<tr class="alt"><td>24/7 online booking link</td><td class="bad">&mdash;</td><td class="ours">&#10003;</td></tr>
-<tr><td>Email confirmation + 24hr reminder</td><td class="bad">&mdash;</td><td class="ours">&#10003;</td></tr>
-<tr class="alt"><td>Double-booking protection</td><td class="bad">&mdash;</td><td class="ours">&#10003;</td></tr>
-<tr><td>Deposit + bank transfer instructions</td><td class="bad">&mdash;</td><td class="ours">&#10003;</td></tr>
-<tr class="alt"><td>Blocked dates for holidays</td><td class="bad">&mdash;</td><td class="ours">&#10003;</td></tr>
-</tbody>
-</table>
-</section>
-<!-- FAQ -->
-<section class="faq" id="faq">
-<div class="slabel en">Questions</div>
-
-<h2 class="stitle en">Frequently asked</h2>
-
-<div class="flist">
-<div class="fitem">
-<div class="fq" onclick="tog(this)"><span><span class="en">Can two clients book the same time slot?</span></span><span class="farr">+</span></div>
-<div class="fa"><span class="en">No. If two people confirm at the same moment, only the first booking goes through.</span></div>
-</div>
-<div class="fitem">
-<div class="fq" onclick="tog(this)"><span><span class="en">Do I need Stripe for deposits?</span></span><span class="farr">+</span></div>
-<div class="fa"><span class="en">No. You set the deposit and your bank details. Clients transfer to you directly.</span></div>
-</div>
-<div class="fitem">
-<div class="fq" onclick="tog(this)"><span><span class="en">What if I need help with ABN, GST, or bookkeeping?</span></span><span class="farr">+</span></div>
-<div class="fa"><span class="en">Our in-app Support page can connect you with a registered professional for these services.</span></div>
-</div>
-<div class="fitem">
-<div class="fq" onclick="tog(this)"><span><span class="en">Can clients cancel or reschedule themselves?</span></span><span class="farr">+</span></div>
-<div class="fa"><span class="en">Yes, with their booking reference and email. No account needed.</span></div>
-</div>
-</div>
+<section id="faq" style="background:var(--soft)">
+ <div class="wrap">
+  <h2>Questions</h2>
+  <div class="faq">
+   <details><summary>Can two clients book the same time?</summary><p>No. If two people confirm at the same moment, only the first booking goes through.</p></details>
+   <details><summary>Do I need Stripe for deposits?</summary><p>No. You set the deposit and your bank details. Clients transfer to you directly, so there are no payment fees.</p></details>
+   <details><summary>Can clients cancel or reschedule?</summary><p>Yes, with their booking reference and email. They don't need an account.</p></details>
+   <details><summary>Is it really a one-time payment?</summary><p>Yes. You pay once for the plan you choose. The optional bank reconciliation is the only monthly service, and only if you want it.</p></details>
+   <details><summary>Do you help with ABN, GST or tax?</summary><p>We can refer you to a registered tax or BAS agent. NailDesk and the reconciliation service are bookkeeping and software only.</p></details>
+  </div>
+ </div>
 </section>
 
-<!-- CTA -->
-<section class="cta">
-<h2><span class="en">Stop chasing bookings on WhatsApp.</span></h2>
-<p><span class="en">Live in 3 business days. Pay once.</span></p>
-<a class="brl" href="https://buy.stripe.com/3cI4gz1hGc4h8up1q46c004"><span class="en">Order Pro, $399</span></a>
-<a class="bgl" href="mailto:account@ollieconsult.com?subject=NailDesk%20Enquiry&amp;body=Hi%2C%20I%27m%20interested%20in%20NailDesk.%20My%20name%20is%3A%0A%0AMy%20studio%20name%20is%3A%0A%0AMy%20question%20is%3A"><span class="en">Ask a Question</span></a>
+<section class="close">
+ <div class="wrap">
+  <h2>Stop chasing bookings on WhatsApp</h2>
+  <p>Live in 3 business days. Pay once.</p>
+  <div class="btns">
+   <a class="pill pill-white" href="https://buy.stripe.com/3cI4gz1hGc4h8up1q46c004">Order Pro, $399</a>
+   <a class="pill pill-line" href="mailto:account@ollieconsult.com?subject=NailDesk%20Enquiry&body=Hi%2C%20I%27m%20interested%20in%20NailDesk.%20My%20name%20is%3A%0A%0AMy%20studio%20name%20is%3A%0A%0AMy%20question%20is%3A">Ask a question</a>
+  </div>
+ </div>
 </section>
 
 <footer>
-<div class="flogo">NailDesk<span class="dot" style="color:var(--nude-light)">.</span></div>
-<div class="flinks">
-<a onclick="document.getElementById(&#39;features&#39;)?.scrollIntoView({behavior:&#39;smooth&#39;})" href="javascript:void(0)"><span class="en">Features</span></a>
-<a onclick="document.getElementById(&#39;pricing&#39;)?.scrollIntoView({behavior:&#39;smooth&#39;})" href="javascript:void(0)"><span class="en">Pricing</span></a>
-<a onclick="document.getElementById(&#39;faq&#39;)?.scrollIntoView({behavior:&#39;smooth&#39;})" href="javascript:void(0)">FAQ</a>
-
-</div>
-<div class="fcopy">© 2026 NailDesk · Parmly</div>
+ <div class="wrap">
+  <span>© 2026 NailDesk, a Parmly product</span>
+  <span><a href="mailto:account@ollieconsult.com">account@ollieconsult.com</a></span>
+ </div>
 </footer>
 
-<script>
-function tog(el){
-const a=el.nextElementSibling,r=el.querySelector('.farr'),o=a.classList.contains('open');
-document.querySelectorAll('.fa').forEach(x=>x.classList.remove('open'));
-document.querySelectorAll('.farr').forEach(x=>x.classList.remove('open'));
-if(!o){a.classList.add('open');r.classList.add('open');}
-}
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-a.addEventListener('click',e=>{
-const t=document.querySelector(a.getAttribute('href'));
-if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
-});
-});
-</script>
-
-</body></html>
+</body>
+</html>
