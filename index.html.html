@@ -101,6 +101,13 @@ h2{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.15;font-weight:400;letter-sp
 .addon-price span{font-size:2.2rem;color:var(--brand-dark)}
 .addon-price small{display:block;white-space:normal;color:var(--mute);font-size:.88rem;max-width:230px;margin-left:auto}
 @media(max-width:860px){.addon{flex-direction:column;align-items:flex-start}.addon-price{text-align:left}.addon-price small{margin-left:0}}
+.cmp{width:100%;border-collapse:collapse;margin-top:36px;font-size:1rem}
+.cmp th,.cmp td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font-weight:500;color:var(--mute)}
+.cmp th:nth-child(2){color:var(--brand-dark)}
+.cmp td:nth-child(2){background:#F8F2E4;font-weight:500}
+.cmp td:first-child{font-weight:500}
+@media(max-width:700px){.cmp th,.cmp td{padding:12px 10px;font-size:.92rem}}
 /* faq */
 .faq{max-width:780px;margin-top:36px}
 details{border-bottom:1px solid var(--line);padding:20px 0}
@@ -149,9 +156,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="hero" style="padding:0">
  <div class="wrap">
   <div>
-   <span class="tag">Pay once. No monthly fees.</span>
+   <span class="tag">No monthly fee. Flat AUD pricing.</span>
    <h1>Online booking for nail studios.</h1>
-   <p>Clients book themselves and get a confirmation email. You keep your clients, income and stock in one app.</p>
+   <p>Clients book themselves and get a confirmation email. You keep your clients, income and stock in one app. Books ready for your accountant.</p>
    <div class="btns">
     <a class="pill pill-white" href="#pricing">See pricing</a>
     <a class="pill pill-line" href="https://app.naildesk.shop/">Try the demo</a>
@@ -230,14 +237,30 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  </div>
 </section>
 
+<section id="compare">
+ <div class="wrap">
+  <h2>NailDesk or generic booking software</h2>
+  <p class="lead">Booking apps are built for every kind of business. NailDesk is built for one nail artist, with your books included.</p>
+  <table class="cmp">
+   <tr><th></th><th>NailDesk</th><th>Generic booking software</th></tr>
+   <tr><td>Price</td><td>One payment, no monthly fee</td><td>Often a monthly fee, sometimes in USD or per staff member</td></tr>
+   <tr><td>Online booking</td><td>Yes (Pro)</td><td>Yes</td></tr>
+   <tr><td>Income and expenses</td><td>Built in</td><td>Usually a separate tool</td></tr>
+   <tr><td>Bank reconciliation</td><td>Optional add-on by a CPA</td><td>Not offered</td></tr>
+   <tr><td>Books ready for your accountant</td><td>Yes</td><td>You sort them out</td></tr>
+  </table>
+  <p class="note">Bookkeeping only. Tax and BAS are referred to a registered agent.</p>
+ </div>
+</section>
+
 <section id="pricing">
  <div class="wrap">
-  <h2>Pay once. Own it.</h2>
-  <p class="lead">No monthly fees and no commission. Prices are in Australian dollars.</p>
+  <h2>No monthly fee.</h2>
+  <p class="lead">Pay once in Australian dollars. No commission, no per-staff charge. Your purchase includes 5 years of access, updates and email support.</p>
   <div class="pgrid">
    <div class="card">
     <h3>Basic</h3>
-    <div class="price">$99</div><div class="per">one-time</div>
+    <div class="price">$99</div><div class="per">one-time, 5 years included</div>
     <ul>
      <li>Full studio management app</li>
      <li>Clients, finances and price list</li>
@@ -249,7 +272,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    <div class="card top">
     <span class="badge">Most popular</span>
     <h3>Pro</h3>
-    <div class="price">$399</div><div class="per">one-time</div>
+    <div class="price">$399</div><div class="per">one-time, 5 years included</div>
     <ul>
      <li>Everything in Basic</li>
      <li>24/7 online booking link</li>
@@ -275,7 +298,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="addon">
    <div>
     <h3>Add-on: monthly bank reconciliation</h3>
-    <p>Upload your bank statements each month and we match them to your records. Up to 2 bank accounts and up to 300 transactions a month. Bookkeeping only.</p>
+    <p>Upload your bank statements each month and we match them to your records. Up to 2 bank accounts and up to 300 transactions a month, then $0.50 for each extra one. Delivered within 5 business days of a complete statement. Bookkeeping only; tax and BAS are referred to a registered agent.</p>
    </div>
    <div class="addon-price"><span>+$110</span> a month<small>For your first 12 months with NailDesk, then $150 a month</small></div>
   </div>
@@ -291,6 +314,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    <details><summary>Do I need Stripe for deposits?</summary><p>No. You set the deposit and your bank details. Clients transfer to you directly, so there are no payment fees.</p></details>
    <details><summary>Can clients cancel or reschedule?</summary><p>Yes, with their booking reference and email. They don't need an account.</p></details>
    <details><summary>Do I need to meet anyone or take a call?</summary><p>No. Setup and support are all online and by email. There are no meetings, no visits and no calls.</p></details>
+   <details><summary>What happens after 5 years?</summary><p>Your purchase includes 5 years. We email you 90 days before it ends. You can renew for $[__] a year, or export your data and leave. Nothing is deleted without notice.</p></details>
    <details><summary>Is it really a one-time payment?</summary><p>Yes. You pay once for the plan you choose. The optional bank reconciliation add-on is the only monthly service, and only if you want it.</p></details>
    <details><summary>Do you help with ABN, GST or tax?</summary><p>We can refer you to a registered tax or BAS agent. NailDesk and the reconciliation service are bookkeeping and software only.</p></details>
   </div>
