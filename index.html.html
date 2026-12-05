@@ -113,7 +113,7 @@ h2{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.15;font-weight:400;letter-sp
 .wcard{border:1.5px solid var(--line);border-radius:20px;padding:30px 28px;background:#fff}
 .wcard h3{font-size:1.4rem;font-weight:500;margin-bottom:10px}
 .wcard p{color:var(--mute)}
-.wform{margin-top:44px;background:#F8F2E4;border-radius:20px;padding:32px;max-width:720px}
+.wform{margin-top:24px;max-width:560px}
 .wform h3{font-size:1.4rem;font-weight:500;margin-bottom:6px}
 .wform .f{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
 .wform label{display:block;font-size:.88rem;color:var(--mute);margin-bottom:5px}
@@ -326,23 +326,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="partners" class="work">
  <div class="wrap">
   <h2>Work with us</h2>
-  <p class="lead">We are a small team and we like to work with people in the nail industry.</p>
-  <div class="wgrid">
-   <div class="wcard"><h3>Pilot partners</h3><p>We're looking for 5 nail techs. Free access for [3 months] in exchange for honest feedback and a short review.</p></div>
-   <div class="wcard"><h3>Nail schools and tutors</h3><p>Earn 30% on every sale from your students, 35% from your 11th Pro sale each quarter.</p></div>
-  </div>
   <form class="wform" id="wform">
-   <h3>Get in touch</h3>
-   <p style="color:var(--mute)">Email <a href="mailto:account@ollieconsult.com" style="color:var(--brand-dark)">account@ollieconsult.com</a> or leave your details here. We reply within [2] business days.</p>
-   <div class="f">
-    <div><label for="wn">Name</label><input id="wn" name="name" required maxlength="120"></div>
-    <div><label for="we">Email</label><input id="we" name="email" type="email" required maxlength="200"></div>
-    <div class="full"><label for="wr">I am a</label><select id="wr" name="role"><option value="pilot">Nail tech (pilot)</option><option value="school">School or tutor</option><option value="other">Other</option></select></div>
-    <div class="full"><label for="wm">Message</label><textarea id="wm" name="message" rows="4" maxlength="2000"></textarea></div>
+   <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <input id="we" name="email" type="email" required maxlength="200" placeholder="Your email" aria-label="Your email" style="flex:1;min-width:220px">
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="tick full"><input type="checkbox" id="wc" required><span>I agree to be contacted about this by NailDesk.</span></label>
-    <div class="full"><button class="pill pill-brand" type="submit">Send</button><div id="wmsg"></div></div>
+    <button class="pill pill-brand" type="submit">Send</button>
    </div>
+   <div id="wmsg" style="margin-top:12px;color:var(--mute);font-weight:400">We will get in touch.</div>
   </form>
  </div>
 </section>
@@ -383,8 +373,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <script>
 document.getElementById('wform').addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target,m=document.getElementById('wmsg');m.textContent='Sending...';
- try{const r=await fetch('https://app.naildesk.shop/api/partner-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.name.value,email:f.email.value,role:f.role.value,message:f.message.value,website:f.website.value,consent:document.getElementById('wc').checked})});
- if(!r.ok)throw 0;f.reset();m.textContent='Thank you. We will be in touch soon.';}catch(_){m.textContent='Sorry, that did not send. Please email account@ollieconsult.com.';}
+ try{const r=await fetch('https://app.naildesk.shop/api/partner-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,website:f.website.value})});
+ if(!r.ok)throw 0;f.reset();m.textContent='Thank you. We will get in touch.';}catch(_){m.textContent='Sorry, that did not send. Please email account@ollieconsult.com.';}
 });
 </script>
 </body>
