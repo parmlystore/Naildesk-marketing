@@ -108,6 +108,22 @@ h2{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.15;font-weight:400;letter-sp
 .cmp td:nth-child(2){background:#F8F2E4;font-weight:500}
 .cmp td:first-child{font-weight:500}
 @media(max-width:700px){.cmp th,.cmp td{padding:12px 10px;font-size:.92rem}}
+.work{background:#fff}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.wcard{border:1.5px solid var(--line);border-radius:20px;padding:30px 28px;background:#fff}
+.wcard h3{font-size:1.4rem;font-weight:500;margin-bottom:10px}
+.wcard p{color:var(--mute)}
+.wform{margin-top:44px;background:#F8F2E4;border-radius:20px;padding:32px;max-width:720px}
+.wform h3{font-size:1.4rem;font-weight:500;margin-bottom:6px}
+.wform .f{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.wform label{display:block;font-size:.88rem;color:var(--mute);margin-bottom:5px}
+.wform input,.wform select,.wform textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:.97rem;background:#fff;color:var(--ink)}
+.wform .full{grid-column:1/-1}
+.wform .tick{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--mute)}
+.wform .tick input{width:auto;margin-top:5px}
+.wform .hp{position:absolute;left:-9999px}
+#wmsg{margin-top:14px;font-weight:500}
+@media(max-width:860px){.wgrid,.wform .f{grid-template-columns:1fr}}
 /* faq */
 .faq{max-width:780px;margin-top:36px}
 details{border-bottom:1px solid var(--line);padding:20px 0}
@@ -146,6 +162,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <nav class="links">
    <a href="#how">How it works</a>
    <a href="#features">Features</a>
+   <a href="#partners">Work with us</a>
    <a href="#pricing">Pricing</a>
    <a href="#faq">FAQ</a>
    <a class="pill pill-brand" href="#pricing">See pricing</a>
@@ -259,7 +276,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <p class="lead">Pay once in Australian dollars. No commission, no per-staff charge. Your purchase includes 5 years of access, updates and email support.</p>
   <div class="pgrid">
    <div class="card">
-    <h3>Basic</h3>
+    <h3>Basic</h3><div class="per" style="margin:2px 0 0">Books and client records</div>
     <div class="price">$99</div><div class="per">one-time, 5 years included</div>
     <ul>
      <li>Full studio management app</li>
@@ -271,7 +288,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    </div>
    <div class="card top">
     <span class="badge">Most popular</span>
-    <h3>Pro</h3>
+    <h3>Pro</h3><div class="per" style="margin:2px 0 0">Books and bookings</div>
     <div class="price">$399</div><div class="per">one-time, 5 years included</div>
     <ul>
      <li>Everything in Basic</li>
@@ -306,6 +323,30 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  </div>
 </section>
 
+<section id="partners" class="work">
+ <div class="wrap">
+  <h2>Work with us</h2>
+  <p class="lead">We are a small team and we like to work with people in the nail industry.</p>
+  <div class="wgrid">
+   <div class="wcard"><h3>Pilot partners</h3><p>We're looking for 5 nail techs. Free access for [3 months] in exchange for honest feedback and a short review.</p></div>
+   <div class="wcard"><h3>Nail schools and tutors</h3><p>Earn 30% on every sale from your students, 35% from your 11th Pro sale each quarter.</p></div>
+  </div>
+  <form class="wform" id="wform">
+   <h3>Get in touch</h3>
+   <p style="color:var(--mute)">Email <a href="mailto:account@ollieconsult.com" style="color:var(--brand-dark)">account@ollieconsult.com</a> or leave your details here. We reply within [2] business days.</p>
+   <div class="f">
+    <div><label for="wn">Name</label><input id="wn" name="name" required maxlength="120"></div>
+    <div><label for="we">Email</label><input id="we" name="email" type="email" required maxlength="200"></div>
+    <div class="full"><label for="wr">I am a</label><select id="wr" name="role"><option value="pilot">Nail tech (pilot)</option><option value="school">School or tutor</option><option value="other">Other</option></select></div>
+    <div class="full"><label for="wm">Message</label><textarea id="wm" name="message" rows="4" maxlength="2000"></textarea></div>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="tick full"><input type="checkbox" id="wc" required><span>I agree to be contacted about this by NailDesk.</span></label>
+    <div class="full"><button class="pill pill-brand" type="submit">Send</button><div id="wmsg"></div></div>
+   </div>
+  </form>
+ </div>
+</section>
+
 <section id="faq" style="background:var(--soft)">
  <div class="wrap">
   <h2>Questions</h2>
@@ -314,7 +355,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    <details><summary>Do I need Stripe for deposits?</summary><p>No. You set the deposit and your bank details. Clients transfer to you directly, so there are no payment fees.</p></details>
    <details><summary>Can clients cancel or reschedule?</summary><p>Yes, with their booking reference and email. They don't need an account.</p></details>
    <details><summary>Do I need to meet anyone or take a call?</summary><p>No. Setup and support are all online and by email. There are no meetings, no visits and no calls.</p></details>
-   <details><summary>What happens after 5 years?</summary><p>Your purchase includes 5 years. We email you 90 days before it ends. You can renew for $[__] a year, or export your data and leave. Nothing is deleted without notice.</p></details>
+   <details><summary>What happens after 5 years?</summary><p>Your purchase includes 5 years. We email you 90 days before it ends. You can renew for $89 a year. After that the fee is adjusted once a year in line with CPI, and we give you 90 days' notice of any change. Or export your data and leave. Nothing is deleted without notice.</p></details>
    <details><summary>Is it really a one-time payment?</summary><p>Yes. You pay once for the plan you choose. The optional bank reconciliation add-on is the only monthly service, and only if you want it.</p></details>
    <details><summary>Do you help with ABN, GST or tax?</summary><p>We can refer you to a registered tax or BAS agent. NailDesk and the reconciliation service are bookkeeping and software only.</p></details>
   </div>
@@ -339,5 +380,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  </div>
 </footer>
 
+<script>
+document.getElementById('wform').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,m=document.getElementById('wmsg');m.textContent='Sending...';
+ try{const r=await fetch('https://app.naildesk.shop/api/partner-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.name.value,email:f.email.value,role:f.role.value,message:f.message.value,website:f.website.value,consent:document.getElementById('wc').checked})});
+ if(!r.ok)throw 0;f.reset();m.textContent='Thank you. We will be in touch soon.';}catch(_){m.textContent='Sorry, that did not send. Please email account@ollieconsult.com.';}
+});
+</script>
 </body>
 </html>
