@@ -126,6 +126,19 @@ h2{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.15;font-weight:400;letter-sp
 .wform .hp{position:absolute;left:-9999px}
 #wmsg{margin-top:14px;font-weight:500}
 @media(max-width:860px){.wgrid,.wform .f{grid-template-columns:1fr}}
+dialog.sd{margin:auto;border:none;border-radius:20px;padding:30px 28px;max-width:460px;width:calc(100% - 32px);color:var(--ink)}
+dialog.sd::backdrop{background:rgba(42,33,24,.5)}
+dialog.sd h3{font-size:1.4rem;font-weight:500;margin-bottom:14px}
+dialog.sd label{display:block;font-size:.88rem;color:var(--mute);margin:12px 0 5px}
+dialog.sd input[type=text],dialog.sd input[type=email]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit}
+dialog.sd .opt{display:flex;gap:10px;align-items:flex-start;margin:8px 0;color:var(--ink);font-size:.96rem}
+dialog.sd .opt input{margin-top:5px;accent-color:var(--brand)}
+dialog.sd .row{display:flex;gap:10px;margin-top:20px}
+#smsg{margin-top:12px;font-weight:500}
+dialog.sd .cl{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+dialog.sd .tot{font-size:1.15rem;margin-top:8px}
+dialog.sd .note{font-size:.85rem;color:var(--mute);margin-top:14px}
+dialog.sd .row a{text-decoration:none;display:inline-flex;align-items:center}
 /* faq */
 .faq{max-width:780px;margin-top:36px}
 details{border-bottom:1px solid var(--line);padding:20px 0}
@@ -193,7 +206,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  <div class="wrap">
   <div><b>Built by an accountant</b><span>for solo nail artists</span></div>
   <div><b>0% commission</b><span>on every booking</span></div>
-  <div><b>Live in 3 business days</b><span>after you order</span></div>
+  <div><b>Use it straight away</b><span>as soon as you pay</span></div>
   <div><b>Data stored in Sydney</b><span>on Australian servers</span></div>
  </div>
 </div>
@@ -285,7 +298,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
      <li>Full studio management app</li>
      <li>Clients, finances and price list</li>
      <li>Manual calendar: you enter bookings</li>
-     <li>Live in 3 business days</li>
+     <li>Use it straight away</li>
     </ul>
     <p class="note" style="margin:-8px 0 20px">Upgrade to Pro for $300 within 30 days of purchase, or $330 after. The $99 you paid is credited either way.</p>
     <a class="pill pill-ghost" href="https://app.naildesk.shop/login?plan=basic" data-plan="basic">Order Basic</a>
@@ -314,7 +327,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
      <li>Bookkeeping support</li>
      <li>Tax and BAS referral to a registered agent</li>
     </ul>
-    <a class="pill pill-ghost" href="mailto:account@ollieconsult.com?subject=NailDesk%20Studio%20Enquiry">Enquire for Studio</a>
+    <button type="button" class="pill pill-ghost" id="studio-open">Enquire for Studio</button>
    </div>
   </div>
   <div class="addon">
@@ -360,10 +373,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="close">
  <div class="wrap">
   <h2>Stop chasing bookings on WhatsApp</h2>
-  <p>Live in 3 business days. Pay once.</p>
+  <p>Use it today. Pay once.</p>
   <div class="btns">
    <a class="pill pill-white" href="https://app.naildesk.shop/login?plan=pro" data-plan="pro">Order Pro, $399</a>
-   <a class="pill pill-line" href="mailto:account@ollieconsult.com?subject=NailDesk%20Enquiry&body=Hi%2C%20I%27m%20interested%20in%20NailDesk.%20My%20name%20is%3A%0A%0AMy%20studio%20name%20is%3A%0A%0AMy%20question%20is%3A">Ask a question</a>
+   <button type="button" class="pill pill-line" id="q-open">Ask a question</button>
   </div>
  </div>
 </section>
@@ -386,6 +399,84 @@ document.getElementById('wform').addEventListener('submit',async e=>{
 (function(){var box=document.getElementById('addon-pick');if(!box)return;
 function sync(){document.querySelectorAll('a[data-plan]').forEach(function(a){a.href='https://app.naildesk.shop/login?plan='+a.dataset.plan+(box.checked?'&addon=1':'');});}
 box.addEventListener('change',sync);sync();})();
+</script>
+<dialog class="sd" id="studio-dlg">
+ <form id="studio-form" method="dialog">
+  <h3>Studio enquiry</h3>
+  <label for="sn">Name</label><input id="sn" type="text" required maxlength="120">
+  <label for="se">Email</label><input id="se" type="email" required maxlength="200">
+  <label>I would like help with</label>
+  <label class="opt"><input type="checkbox" name="svc" value="ABN and company registration"><span>ABN and company registration</span></label>
+  <label class="opt"><input type="checkbox" name="svc" value="Payroll and accounting software setup"><span>Payroll and accounting software setup</span></label>
+  <label class="opt"><input type="checkbox" name="svc" value="Bookkeeping support"><span>Bookkeeping support</span></label>
+  <label class="opt"><input type="checkbox" name="svc" value="Tax and BAS referral to a registered agent"><span>Tax and BAS referral to a registered agent</span></label>
+  <label class="opt" style="margin-top:16px"><input type="checkbox" id="sc" required><span>I agree to be contacted about this enquiry.</span></label>
+  <input type="text" id="sw" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <div class="row"><button class="pill pill-brand" type="submit">Submit</button><button class="pill pill-ghost" type="button" id="studio-close">Close</button></div>
+  <div id="smsg"></div>
+ </form>
+</dialog>
+<script>
+(function(){var d=document.getElementById('studio-dlg'),f=document.getElementById('studio-form'),m=document.getElementById('smsg');
+document.getElementById('studio-open').onclick=function(){m.textContent='';d.showModal();};
+document.getElementById('studio-close').onclick=function(){d.close();};
+f.addEventListener('submit',async function(e){e.preventDefault();m.textContent='Sending...';
+ var svc=[].map.call(f.querySelectorAll('input[name=svc]:checked'),function(i){return i.value;});
+ try{var r=await fetch('https://app.naildesk.shop/api/partner-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'studio',name:document.getElementById('sn').value,email:document.getElementById('se').value,services:svc,website:document.getElementById('sw').value,consent:document.getElementById('sc').checked})});
+ if(!r.ok)throw 0;f.reset();m.textContent='Thank you. We will be in touch.';}catch(_){m.textContent='Sorry, that did not send. Please try again.';}
+});})();
+</script>
+<dialog class="sd" id="q-dlg">
+ <form id="q-form" method="dialog">
+  <h3>Ask a question</h3>
+  <label for="qn">Name</label><input id="qn" type="text" required maxlength="120">
+  <label for="qe">Email</label><input id="qe" type="email" required maxlength="200">
+  <label>My question is about</label>
+  <label class="opt"><input type="checkbox" name="qs" value="Pricing and what is included"><span>Pricing and what is included</span></label>
+  <label class="opt"><input type="checkbox" name="qs" value="Basic or Pro: which one"><span>Basic or Pro: which one</span></label>
+  <label class="opt"><input type="checkbox" name="qs" value="How the booking link works"><span>How the booking link works</span></label>
+  <label class="opt"><input type="checkbox" name="qs" value="Moving my client list across"><span>Moving my client list across</span></label>
+  <label class="opt"><input type="checkbox" name="qs" value="Bank reconciliation add-on"><span>Bank reconciliation add-on</span></label>
+  <label class="opt"><input type="checkbox" name="qs" value="Something else"><span>Something else</span></label>
+  <label for="qm">Anything to add (optional)</label><textarea id="qm" rows="3" maxlength="1000" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit"></textarea>
+  <label class="opt" style="margin-top:16px"><input type="checkbox" id="qc" required><span>I agree to be contacted about this question.</span></label>
+  <input type="text" id="qw" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <div class="row"><button class="pill pill-brand" type="submit">Submit</button><button class="pill pill-ghost" type="button" id="q-close">Close</button></div>
+  <div id="qmsg"></div>
+ </form>
+</dialog>
+<dialog class="sd" id="cart-dlg">
+ <h3>Your order</h3>
+ <div class="cl"><span id="cart-plan">NailDesk Pro</span><b id="cart-plan-p">$399</b></div>
+ <div class="cl"><span>Unlimited access for 5 years</span><span>one-time</span></div>
+ <label class="opt" style="margin-top:14px"><input type="checkbox" id="cart-addon"><span>Add monthly bank reconciliation, +$110 a month for 12 months, then $150</span></label>
+ <div class="cl tot"><span>Pay today</span><b id="cart-today">$399</b></div>
+ <div class="cl" id="cart-nextrow"><span id="cart-next-l"></span><span id="cart-next" style="text-align:right"></span></div>
+ <p class="note">You create your login first, then pay by card on the next screen. You can use NailDesk as soon as the payment goes through.</p>
+ <div class="row"><a class="pill pill-brand" id="cart-go" href="#">Continue</a><button class="pill pill-ghost" type="button" id="cart-close">Close</button></div>
+</dialog>
+<script>
+(function(){
+function wire(openId,dlgId,formId,msgId,inputs,kind,closeId){var d=document.getElementById(dlgId),f=document.getElementById(formId),m=document.getElementById(msgId);
+ document.getElementById(openId).onclick=function(){m.textContent='';d.showModal();};
+ document.getElementById(closeId).onclick=function(){d.close();};
+ f.addEventListener('submit',async function(e){e.preventDefault();m.textContent='Sending...';
+  var svc=[].map.call(f.querySelectorAll('input[name='+inputs.chk+']:checked'),function(i){return i.value;});
+  try{var r=await fetch('https://app.naildesk.shop/api/partner-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:kind,name:document.getElementById(inputs.n).value,email:document.getElementById(inputs.e).value,services:svc,note:inputs.m?document.getElementById(inputs.m).value:'',website:document.getElementById(inputs.w).value,consent:document.getElementById(inputs.c).checked})});
+  if(!r.ok)throw 0;f.reset();m.textContent='Thank you. We will be in touch.';}catch(_){m.textContent='Sorry, that did not send. Please try again.';}});}
+wire('q-open','q-dlg','q-form','qmsg',{chk:'qs',n:'qn',e:'qe',m:'qm',w:'qw',c:'qc'},'question','q-close');
+var cd=document.getElementById('cart-dlg'),plan='pro',P={basic:['NailDesk Basic',99],pro:['NailDesk Pro',399]},ao=document.getElementById('cart-addon');
+function draw(){var p=P[plan],a=ao.checked;
+ document.getElementById('cart-plan').textContent=p[0];document.getElementById('cart-plan-p').textContent='$'+p[1];
+ document.getElementById('cart-today').textContent='$'+(p[1]+(a?110:0));
+ document.getElementById('cart-next-l').textContent=a?'Then each month':'';document.getElementById("cart-nextrow").style.display=a?"flex":"none";document.getElementById('cart-next').textContent=a?'$110 for 12 months, then $150':'';
+ document.getElementById('cart-go').href='https://app.naildesk.shop/login?plan='+plan+(a?'&addon=1':'');}
+ao.addEventListener('change',draw);
+document.querySelectorAll('a[data-plan]').forEach(function(l){l.addEventListener('click',function(e){e.preventDefault();plan=l.dataset.plan;var b=document.getElementById('addon-pick');ao.checked=!!(b&&b.checked);draw();cd.showModal();});});
+document.getElementById('cart-close').onclick=function(){cd.close();};
+document.getElementById('addon-pick').addEventListener('change',function(){ao.checked=this.checked;});
+ao.addEventListener('change',function(){document.getElementById('addon-pick').checked=ao.checked;});
+})();
 </script>
 </body>
 </html>
