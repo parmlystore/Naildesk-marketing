@@ -98,6 +98,8 @@ h2{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.15;font-weight:400;letter-sp
 .addon h3{font-size:1.25rem;font-weight:500;margin-bottom:6px}
 .addon p{color:var(--mute);max-width:560px}
 .addon-price{text-align:right;white-space:nowrap}
+.addon-pick{display:inline-flex;gap:8px;align-items:center;margin-top:12px;font-weight:500;cursor:pointer}
+.addon-pick input{width:18px;height:18px;accent-color:var(--brand)}
 .addon-price span{font-size:2.2rem;color:var(--brand-dark)}
 .addon-price small{display:block;white-space:normal;color:var(--mute);font-size:.88rem;max-width:230px;margin-left:auto}
 @media(max-width:860px){.addon{flex-direction:column;align-items:flex-start}.addon-price{text-align:left}.addon-price small{margin-left:0}}
@@ -286,7 +288,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
      <li>Live in 3 business days</li>
     </ul>
     <p class="note" style="margin:-8px 0 20px">Upgrade to Pro for $300 within 30 days of purchase, or $330 after. The $99 you paid is credited either way.</p>
-    <a class="pill pill-ghost" href="https://buy.stripe.com/3cI3cv6C07O1fWRgkY6c003">Order Basic</a>
+    <a class="pill pill-ghost" href="https://app.naildesk.shop/login?plan=basic" data-plan="basic">Order Basic</a>
    </div>
    <div class="card top">
     <span class="badge">Most popular</span>
@@ -301,7 +303,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
      <li>Deposit and bank transfer details</li>
      <li>Blocked dates for holidays</li>
     </ul>
-    <a class="pill pill-brand" href="https://buy.stripe.com/3cI4gz1hGc4h8up1q46c004">Order Pro</a>
+    <a class="pill pill-brand" href="https://app.naildesk.shop/login?plan=pro" data-plan="pro">Order Pro</a>
    </div>
    <div class="card">
     <h3>Studio</h3>
@@ -320,7 +322,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <h3>Add-on: monthly bank reconciliation</h3>
     <p>Upload your bank statements each month and we match them to your records. Up to 2 statements a month (bank, credit card, Stripe, EFTPOS and similar all count) and up to 300 transactions in total, then $0.50 for each extra one. Delivered within 5 business days of a complete statement. Bookkeeping only; tax and BAS are referred to a registered agent.</p>
    </div>
-   <div class="addon-price"><span>+$110</span> a month<small>For your first 12 months with NailDesk, then $150 a month</small></div>
+   <div class="addon-price"><span>+$110</span> a month<small>For your first 12 months with NailDesk, then $150 a month</small><label class="addon-pick"><input type="checkbox" id="addon-pick"> Add to my order</label></div>
   </div>
  </div>
 </section>
@@ -359,7 +361,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <h2>Stop chasing bookings on WhatsApp</h2>
   <p>Live in 3 business days. Pay once.</p>
   <div class="btns">
-   <a class="pill pill-white" href="https://buy.stripe.com/3cI4gz1hGc4h8up1q46c004">Order Pro, $399</a>
+   <a class="pill pill-white" href="https://app.naildesk.shop/login?plan=pro" data-plan="pro">Order Pro, $399</a>
    <a class="pill pill-line" href="mailto:account@ollieconsult.com?subject=NailDesk%20Enquiry&body=Hi%2C%20I%27m%20interested%20in%20NailDesk.%20My%20name%20is%3A%0A%0AMy%20studio%20name%20is%3A%0A%0AMy%20question%20is%3A">Ask a question</a>
   </div>
  </div>
@@ -378,6 +380,11 @@ document.getElementById('wform').addEventListener('submit',async e=>{
  try{const r=await fetch('https://app.naildesk.shop/api/partner-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,website:f.website.value})});
  if(!r.ok)throw 0;f.reset();m.textContent='Thank you. We will get in touch.';}catch(_){m.textContent='Sorry, that did not send. Please email account@ollieconsult.com.';}
 });
+</script>
+<script>
+(function(){var box=document.getElementById('addon-pick');if(!box)return;
+function sync(){document.querySelectorAll('a[data-plan]').forEach(function(a){a.href='https://app.naildesk.shop/login?plan='+a.dataset.plan+(box.checked?'&addon=1':'');});}
+box.addEventListener('change',sync);sync();})();
 </script>
 </body>
 </html>
