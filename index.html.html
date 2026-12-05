@@ -93,6 +93,8 @@ h2{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.15;font-weight:400;letter-sp
 .per{color:var(--mute);font-size:.92rem;margin-bottom:20px}
 .card ul{list-style:none;margin-bottom:26px;flex:1}
 .card li{padding:7px 0 7px 28px;position:relative;font-size:.97rem;border-bottom:1px solid var(--soft)}
+.card li.no{color:#8a7f6e}
+.card li.no::before{content:"\2715";color:#b0a490}
 .card li::before{content:"\2713";position:absolute;left:0;color:var(--brand);font-weight:800}
 .card .pill{text-align:center}
 .note{color:var(--mute);font-size:.9rem;margin-top:22px}
@@ -303,6 +305,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
      <li>Clients, finances and price list</li>
      <li>Manual calendar: you enter bookings</li>
      <li>Use it straight away</li>
+     <li class="no">No online booking link for clients</li>
+     <li class="no">No confirmation or 24-hour reminder emails</li>
+     <li class="no">No double-booking protection</li>
+     <li class="no">No client cancel or reschedule page</li>
     </ul>
     <p class="note" style="margin:-8px 0 20px">Upgrade to Pro for $300 within 30 days of purchase, or $330 after. The $99 you paid is credited either way.</p>
     <a class="pill pill-ghost" href="https://app.naildesk.shop/login?plan=basic" data-plan="basic">Order Basic</a>
