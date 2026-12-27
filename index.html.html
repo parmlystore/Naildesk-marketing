@@ -70,7 +70,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 
 /* strip */
 .strip{background:var(--beige)}
-.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding-top:36px;padding-bottom:36px}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-top:36px;padding-bottom:36px}
 .strip b{display:block;font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.2}
 .strip span{color:var(--mute);font-size:.95rem}
 
@@ -184,7 +184,7 @@ footer nav a:hover{color:var(--gold)}
  .app .tr span:nth-child(3),.app .tr span:nth-child(4){display:none}
  .row,.row.flip{grid-template-columns:1fr;gap:40px;margin-top:64px}
  .row.flip .txt{order:0}
- .strip .wrap,.sgrid{grid-template-columns:1fr 1fr}
+ .sgrid{grid-template-columns:1fr 1fr} .strip .wrap{grid-template-columns:1fr}
  .sgrid>div{padding-bottom:24px}
  .pgrid{grid-template-columns:1fr}
  .wgrid{grid-template-columns:1fr}
@@ -247,7 +247,6 @@ footer nav a:hover{color:var(--gold)}
   <div><b>Built by an accountant</b><span>for solo nail artists</span></div>
   <div><b>0% commission</b><span>on every booking</span></div>
   <div><b>Use it straight away</b><span>as soon as you pay</span></div>
-  <div><b>Data stored in Sydney</b><span>on Australian servers</span></div>
  </div>
 </div>
 
@@ -381,7 +380,7 @@ footer nav a:hover{color:var(--gold)}
     <h3>Bookkeeping by a qualified CPA</h3>
     <p>Send your bank statements each month and a CPA matches them to your NailDesk records, so everything is ready for your accountant. Up to 2 statements a month (bank, credit card, Stripe, EFTPOS and similar all count) and up to 300 transactions in total, then $0.50 for each extra one. Delivered within 5 business days of a complete statement. Bookkeeping only. No tax or BAS advice.</p>
    </div>
-   <div class="addon-price"><span>$110</span> a month<small>or $300 a quarter, which saves $30</small><button type="button" class="pill pill-ghost" id="bk-open" style="margin-top:12px">Ask about bookkeeping</button></div>
+   <div class="addon-price"><s style="color:var(--mute);font-size:1.3rem;margin-right:8px">$150</s><span>$110</span> a month<small>Special offer for NailDesk clients. Or $300 a quarter.</small><button type="button" class="pill pill-ghost" id="bk-open" style="margin-top:12px">Ask about bookkeeping</button></div>
   </div>
  </div>
 </section>
@@ -409,7 +408,7 @@ footer nav a:hover{color:var(--gold)}
    <details><summary>Do I need Stripe for deposits?</summary><p>No. You set the deposit and your bank details. Clients transfer to you directly, so there are no payment fees.</p></details>
    <details><summary>Can clients cancel or reschedule?</summary><p>Yes, with their booking reference and email. They don't need an account. You set the rules in your dashboard: how many hours' notice, whether a late cancellation keeps the deposit, and whether rescheduling is free.</p></details>
    <details><summary>Do I need to meet anyone or take a call?</summary><p>No. Setup and support are all online and by email. There are no meetings, no visits and no calls.</p></details>
-   <details><summary>What happens after 5 years?</summary><p>Your purchase includes 5 years. We email you 90 days before it ends. You can renew for $89 a year. After that the fee is adjusted once a year in line with CPI, and we give you 90 days' notice of any change. Or export your data and leave. Nothing is deleted without notice.</p></details>
+   <details><summary>What happens after 5 years?</summary><p>Your purchase includes 5 years of access. We email you 90 days before it ends, so you have time to decide. You can renew, or export your data and leave. Nothing is deleted without notice.</p></details>
    <details><summary>Is it really a one-time payment?</summary><p>Yes. You pay once for the plan you choose. If it is not right for you, ask for a full refund within 14 days of paying. Bookkeeping by a CPA is the only monthly service, and only if you want it.</p></details>
    <details><summary>Is NailDesk a bookkeeping or accounting system?</summary><p>No. NailDesk records your bookings, clients, income and expenses so your accountant has what they need. It does not do your books, GST, BAS or tax return. You still need an accountant or registered tax agent for those. If you want a hand with your bank statements, our monthly bookkeeping is done by a qualified CPA.</p></details>
    <details><summary>Do you help with ABN, GST or tax?</summary><p>We can refer you to a registered tax or BAS agent. NailDesk and the reconciliation service are bookkeeping and software only.</p></details>
@@ -420,9 +419,9 @@ footer nav a:hover{color:var(--gold)}
 <section class="close">
  <div class="wrap">
   <h2>Stop chasing bookings on WhatsApp</h2>
-  <p>Use it today. Pay once. 14-day refund.</p>
+  <p>Use it today. Pay once.</p>
   <div class="btns">
-   <a class="pill pill-white" href="https://app.naildesk.shop/login?plan=pro" data-plan="pro">Order Pro, $399</a>
+   <a class="pill pill-white" href="#pricing">See pricing</a>
    <button type="button" class="pill pill-line" id="q-open">Ask a question</button>
   </div>
  </div>
