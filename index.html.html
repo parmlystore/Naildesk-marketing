@@ -384,6 +384,13 @@ footer nav a:hover{color:var(--gold)}
    </div>
    <div class="addon-price"><s style="color:var(--mute);font-size:1.3rem;margin-right:8px">$150</s><span>$110</span> a month<small>Special offer for NailDesk clients. Or $300 a quarter.</small><button type="button" class="pill pill-ghost" id="bk-open" style="margin-top:12px">Ask about bookkeeping</button></div>
   </div>
+  <div class="addon" style="margin-top:16px">
+   <div>
+    <h3>Annual cleanup</h3>
+    <p>Behind on your books? A CPA catches up up to 12 months of records: up to 600 transactions, delivered within 10 business days. $0.50 for each extra transaction. Bookkeeping only. Your tax return is done by a registered tax agent, and their fee is separate.</p>
+   </div>
+   <div class="addon-price"><s style="color:var(--mute);font-size:1.3rem;margin-right:8px">$600</s><span>$450</span><small>Special offer for NailDesk clients. One-off.</small><button type="button" class="pill pill-ghost" id="bk-open2" style="margin-top:12px">Ask about a cleanup</button></div>
+  </div>
  </div>
 </section>
 
@@ -513,6 +520,7 @@ function draw(){var p=P[plan];
 document.querySelectorAll('a[data-plan]').forEach(function(l){l.addEventListener('click',function(e){e.preventDefault();plan=l.dataset.plan;draw();cd.showModal();});});
 document.getElementById('cart-close').onclick=function(){cd.close();};
 document.getElementById('bk-open').onclick=function(){document.getElementById('q-open').click();};
+var bk2=document.getElementById("bk-open2");if(bk2){bk2.onclick=function(){document.getElementById("q-open").click();};}
 })();
 </script>
 </body>
